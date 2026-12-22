@@ -31,21 +31,15 @@ const questions = [
         correct: 2
     }
 ];
-
-// 2. Récupération des éléments HTML
 let questionElement = document.getElementById("question");
 let answersElement = document.getElementById("answers");
 let selectedElement = document.getElementById("selected");
 let scoreElement = document.getElementById("score");
 let nextButton = document.getElementById("next");
-
-// 3. Variables
 let currentQuestion = 0;
 let score = 0;
 let selectedAnswer = null;
 let answered = false;
-
-// 4. Afficher une question
 function showQuestion() {
 
     let q = questions[currentQuestion];
@@ -57,16 +51,12 @@ function showQuestion() {
     selectedElement.textContent = "";
     selectedAnswer = null;
     answered = false;
-
-    // Créer les boutons des réponses
     q.answers.forEach((answer, index) => {
 
         let button = document.createElement("button");
 
         button.textContent = answer;
         button.className = "answer";
-
-        // Sélectionner une réponse
         button.addEventListener("click", function() {
 
             if (answered) return;
@@ -75,8 +65,6 @@ function showQuestion() {
 
             selectedElement.textContent =
                 "Your answer: " + answer;
-
-            // Afficher la réponse sélectionnée
             let buttons = document.querySelectorAll(".answer");
 
             buttons.forEach(btn => {
@@ -90,26 +78,17 @@ function showQuestion() {
     });
 }
 
-// 5. Passer à la question suivante
 nextButton.addEventListener("click", function() {
-
-    // Vérifier si une réponse est sélectionnée
     if (selectedAnswer === null) {
         alert("Please select an answer!");
         return;
     }
-
-    // Vérifier si la réponse est correcte
     if (selectedAnswer === questions[currentQuestion].correct) {
         score++;
     }
-
-    // Mettre à jour le score
     scoreElement.textContent = "Score: " + score;
 
     answered = true;
-
-    // Question suivante
     currentQuestion++;
 
     if (currentQuestion < questions.length) {
@@ -117,8 +96,6 @@ nextButton.addEventListener("click", function() {
         showQuestion();
 
     } else {
-
-        // Fin du quiz
         questionElement.textContent = "Quiz Finished!";
 
         answersElement.innerHTML = "";
@@ -133,5 +110,4 @@ nextButton.addEventListener("click", function() {
 
 });
 
-// 6. Afficher la première question
 showQuestion();
